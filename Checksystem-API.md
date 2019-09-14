@@ -68,6 +68,39 @@ $ curl -s http://example.com/api/info | json_pp
 ## Schema
 
 ```js
+{
+  "type": state|attack, // type of event
+  "value": { // for state type
+    "round": int, // current round
+    "scoreboard": [{ // sorted array of teams in scoreboard
+      "n": int, // position in scoreboard
+      "name": text, // team name
+      "host": ipv4|hostname, // optional, team host
+      "d": int, // delta for preivious position
+      "score": float, // current score for team
+      "services": [{ // detailed info for services
+        "id": int, // service id
+        "flags": int, // number fo flags
+        "sflags": int, // number of stolen flags
+        "sla": float, // SLA in percentage (0% - 100%)
+        "fp": float, // FP
+        "status": int, // status of service (101, 102, 103, 104, 110, 111)
+        "stdoud": text // stdout from checker
+      }, {
+        ...
+      }]
+    }, {
+      ...
+    }],
+    "services": { // dictionary with services and status
+      "id1": {
+        "name": text, // service name
+        "active": 0|1 // service status for current round
+      },
+      ...
+    }
+  }
+}
 ```
 
 ## Example (type: state)
