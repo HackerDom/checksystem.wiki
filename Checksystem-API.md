@@ -78,6 +78,7 @@ $ curl -s http://example.com/api/info | json_pp
       "host": ipv4|hostname, // optional, team host
       "d": int, // delta for preivious position
       "score": float, // current score for team
+      "old_score": float, // score for previous round
       "services": [{ // detailed info for services
         "id": int, // service id
         "flags": int, // number fo flags
@@ -85,10 +86,11 @@ $ curl -s http://example.com/api/info | json_pp
         "sla": float, // SLA in percentage (0% - 100%)
         "fp": float, // FP
         "status": int, // status of service (101, 102, 103, 104, 110, 111)
-        "stdoud": text // stdout from checker
+        "stdout": text // stdout from checker
       }, {
         ...
-      }]
+      }],
+      "old_services": [...] // detailed info for services from previous round
     }, {
       ...
     }],
@@ -99,6 +101,11 @@ $ curl -s http://example.com/api/info | json_pp
       },
       ...
     }
+  },
+  "value": { // for state attack
+    "service_id": int,
+    "attacker_id": int,
+    "victim_id": int
   }
 }
 ```
