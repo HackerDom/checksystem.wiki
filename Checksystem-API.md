@@ -1,7 +1,7 @@
 # [http] /api/info
 
 ## Schema:
-```json
+```js
 {
   "start": int, // unixtime for start game
   "end": int, // unixtime for end game
