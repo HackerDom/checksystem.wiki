@@ -42,7 +42,7 @@ You will receive something like this:
 ```
 
 ## API for receiving a list of teams
-To receive a list of all teams, send a GET request to /teams.  
+To receive a list of all teams, send a GET request to `/teams`.  
 Example:
 ```bash
 $ curl -s https://monitor.ructf.org/teams
@@ -85,7 +85,7 @@ For each service that supports this feature, you can receive a list of non-expir
 
 What is a flag id? You will receive the explanation with a list of ids :-) Usually, flag id is some identifier for private data in the service, i.e. email of the user, the primary key of the message, etc.
 
-To receive flag ids send the GET request to /flag_ids?service=<service_id> endpoint. Don’t forget to pass the X-Team-Token header with the value we will provide to identify your team.  
+To receive flag ids send the GET request to `/flag_ids?service=<service_id>` endpoint. Don’t forget to pass the `X-Team-Token` header with the value we will provide to identify your team.  
 Example:
 
 ```bash
