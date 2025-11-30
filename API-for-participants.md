@@ -1,4 +1,3 @@
-# API FOR PARTICIPANTS
 
 
 ## API for submitting stolen flags.
